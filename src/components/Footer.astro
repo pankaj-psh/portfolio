@@ -1,8 +1,12 @@
 ---
-/**
- * Footer Component — Big Name, 3-column Navigation, and Sub-footer
- * Frame: Aligned with Figma Desktop - 1
- */
+import { execSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Image } from 'astro:assets';
 import site from '../data/site.json';
 import GitHubIcon from '../assets/icon/GitHub.svg';
@@ -20,6 +24,72 @@ const {
 	bottomLinks = [],
 } = site.footerSection || {};
 
+function formatDateIST(isoDate: string): string | null {
+	const parsed = new Date(isoDate);
+	if (Number.isNaN(parsed.getTime())) return null;
+	return new Intl.DateTimeFormat('en-CA', {
+		timeZone: 'Asia/Kolkata',
+		year: 'numeric',
+		month: '2-digit',
+		day: '2-digit',
+	}).format(parsed);
+}
+
+let resolvedLastUpdate = lastUpdate;
+try {
+	let dir = fileURLToPath(new URL('.', import.meta.url));
+	for (let i = 0; i < 5; i++) {
+		if (existsSync(path.join(dir, '.git'))) break;
+		const parent = path.dirname(dir);
+		if (parent === dir) break;
+		dir = parent;
+	}
+	const gitIso = execSync('git log -1 --format=%cI', {
+		cwd: dir,
+		encoding: 'utf8',
+		stdio: ['ignore', 'pipe', 'ignore'],
+	}).trim();
+	const formatted = formatDateIST(gitIso);
+	if (formatted) resolvedLastUpdate = formatted;
+} catch {
+
+}
+
+const githubRepo = 'pankaj-psh/portfolio';
+
+function formatDateIST(isoDate: string): string | null {
+	const parsed = new Date(isoDate);
+	if (Number.isNaN(parsed.getTime())) return null;
+	return new Intl.DateTimeFormat('en-CA', {
+		timeZone: 'Asia/Kolkata',
+		year: 'numeric',
+		month: '2-digit',
+		day: '2-digit',
+	}).format(parsed);
+}
+
+let resolvedLastUpdate = lastUpdate;
+try {
+	let dir = fileURLToPath(new URL('.', import.meta.url));
+	for (let i = 0; i < 5; i++) {
+		if (existsSync(path.join(dir, '.git'))) break;
+		const parent = path.dirname(dir);
+		if (parent === dir) break;
+		dir = parent;
+	}
+	const gitIso = execSync('git log -1 --format=%cI', {
+		cwd: dir,
+		encoding: 'utf8',
+		stdio: ['ignore', 'pipe', 'ignore'],
+	}).trim();
+	const formatted = formatDateIST(gitIso);
+	if (formatted) resolvedLastUpdate = formatted;
+} catch {
+	// Fall back to site.json lastUpdate if git metadata is unavailable
+}
+
+const githubRepo = 'pankaj-psh/portfolio';
+
 const socialIcons: Record<string, ImageMetadata> = {
 	GitHub: GitHubIcon,
 	X: XIcon,
@@ -32,7 +102,7 @@ const socialIcons: Record<string, ImageMetadata> = {
 	<h2 class="footer-name">{name}</h2>
 
 	<div class="footer-nav-grid">
-		<!-- Column 1: Socials with Icons -->
+
 		<div class="footer-col" aria-label="Social Links">
 			{socials.map((item: { name: string; icon: string; url: string }) => (
 				<a href={item.url} class="footer-social-link" target="_blank" rel="noopener noreferrer">
@@ -46,7 +116,6 @@ const socialIcons: Record<string, ImageMetadata> = {
 			))}
 		</div>
 
-		<!-- Column 2: Primary Navigation with Radio Indicator -->
 		<nav class="footer-col" aria-label="Primary Navigation">
 			{primaryNav.map((item: { name: string; url: string; active?: boolean }) => (
 				<a href={item.url} class="footer-nav-link" data-active={item.active ? "true" : "false"}>
@@ -59,7 +128,6 @@ const socialIcons: Record<string, ImageMetadata> = {
 			))}
 		</nav>
 
-		<!-- Column 3: Secondary Navigation with Radio Indicator -->
 		<nav class="footer-col" aria-label="Secondary Navigation">
 			{secondaryNav.map((item: { name: string; url: string; active?: boolean }) => (
 				<a href={item.url} class="footer-nav-link" data-active={item.active ? "true" : "false"}>
@@ -73,9 +141,8 @@ const socialIcons: Record<string, ImageMetadata> = {
 		</nav>
 	</div>
 
-	<!-- Sub-footer Bottom Bar -->
 	<div class="footer-bottom">
-		<p class="footer-last-update">Last update : {lastUpdate}</p>
+		<p class="footer-last-update" id="footer-last-update" data-repo={githubRepo}>Last update : {resolvedLastUpdate}</p>
 		<div class="footer-bottom-links">
 			{bottomLinks.map((item: { name: string; url: string }) => (
 				<a href={item.url} class="footer-bottom-link">{item.name}</a>
@@ -118,6 +185,48 @@ const socialIcons: Record<string, ImageMetadata> = {
 		});
 	}
 
+	async function syncLastCommitDate() {
+		const el = document.getElementById('footer-last-update');
+		if (!el) return;
+		const repo = el.getAttribute('data-repo');
+		if (!repo) return;
+
+		const cacheKey = `lastCommitDate:${repo}`;
+		const cacheTtlMs = 10 * 60 * 1000;
+		try {
+			const cachedRaw = sessionStorage.getItem(cacheKey);
+			if (cachedRaw) {
+				const cached = JSON.parse(cachedRaw);
+				if (cached?.date && Date.now() - cached.ts < cacheTtlMs) {
+					el.textContent = `Last update : ${cached.date}`;
+					return;
+				}
+			}
+		} catch {}
+
+		try {
+			const res = await fetch(`https://api.github.com/repos/${repo}/commits/main`, {
+				headers: { Accept: 'application/vnd.github+json' },
+			});
+			if (!res.ok) return;
+			const data = await res.json();
+			const rawDate = data?.commit?.committer?.date || data?.commit?.author?.date;
+			if (!rawDate) return;
+			const parsed = new Date(rawDate);
+			if (Number.isNaN(parsed.getTime())) return;
+			const formatted = new Intl.DateTimeFormat('en-CA', {
+				timeZone: 'Asia/Kolkata',
+				year: 'numeric',
+				month: '2-digit',
+				day: '2-digit',
+			}).format(parsed);
+			el.textContent = `Last update : ${formatted}`;
+			try {
+				sessionStorage.setItem(cacheKey, JSON.stringify({ date: formatted, ts: Date.now() }));
+			} catch {}
+		} catch {}
+	}
+
 	let lastFooterWidth = window.innerWidth;
 	window.addEventListener('resize', () => {
 		if (window.innerWidth <= 768 && lastFooterWidth <= 768) return;
@@ -128,6 +237,7 @@ const socialIcons: Record<string, ImageMetadata> = {
 	window.addEventListener('load', () => {
 		syncFooterAlignment();
 		setupFooterNavHover();
+		syncLastCommitDate();
 	});
 	document.addEventListener('DOMContentLoaded', () => {
 		syncFooterAlignment();

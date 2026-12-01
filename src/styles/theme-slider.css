@@ -1,8 +1,3 @@
-/**
- * Theme Slider Styles (40-segment swatch bar)
- * Adapted from blog_notera for portfolio header integration.
- */
-
 .theme-slider-wrap {
 	display: inline-flex;
 	align-items: center;
@@ -60,7 +55,7 @@
 	top: 0;
 	height: 100%;
 	pointer-events: none;
-	background: #f59794; /* Soft coral/salmon pink matching portfolio scroll dots */
+	background: #f59794;
 	transition: left 0.15s ease;
 }
 

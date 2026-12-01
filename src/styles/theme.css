@@ -1,16 +1,7 @@
-/**
- * Theme — Central design tokens for the site.
- * Use these variables in components instead of hardcoded colors.
- * Toggle dark mode via `data-theme="dark"` on <html> or system preference below.
- *
- * Section bands (page flow): use --color-bg. Use --color-paper for raised surfaces
- * (inputs, cards, expanded panels) so they stay one step lighter/darker than the page.
- */
-
 :root,
 [data-theme="light"],
 [data-theme="light"]:root {
-	/* Light theme (default) — matching blog */
+
 	--color-bg: #fbfbfb;
 	--color-ink: #0a0a0a;
 	--color-muted: rgba(0, 0, 0, 0.65);
@@ -19,14 +10,13 @@
 	--color-paper: #ffffff;
 	--color-border: rgba(0, 0, 0, 0.2);
 	--color-line: rgba(0, 0, 0, 0.2);
-	/* Shadows — adjust if you need theme-aware shadows later */
+
 	--shadow-1: 0 18px 35px rgba(0, 0, 0, 0.18);
 	--shadow-2: 0 45px 90px rgba(0, 0, 0, 0.13);
 	--radius: 18px;
 	--radius-lg: 22px;
 }
 
-/* Dark — full black */
 [data-theme="dark"],
 [data-theme="dark"]:root {
 	--color-bg: #0a0a0a;
@@ -41,7 +31,6 @@
 	--shadow-2: 0 45px 90px rgba(0, 0, 0, 0.35);
 }
 
-/* Dim — dark gray */
 [data-theme="dim"],
 [data-theme="dim"]:root {
 	--color-bg: #1c1c1e;
@@ -56,7 +45,6 @@
 	--shadow-2: 0 45px 90px rgba(0, 0, 0, 0.3);
 }
 
-/* Gray — middle ground */
 [data-theme="gray"],
 [data-theme="gray"]:root {
 	--color-bg: #3a3a3c;
@@ -71,7 +59,6 @@
 	--shadow-2: 0 45px 90px rgba(0, 0, 0, 0.25);
 }
 
-/* Soft — light gray */
 [data-theme="soft"],
 [data-theme="soft"]:root {
 	--color-bg: #e5e5ea;
@@ -85,22 +72,3 @@
 	--shadow-1: 0 18px 35px rgba(0, 0, 0, 0.1);
 	--shadow-2: 0 45px 90px rgba(0, 0, 0, 0.08);
 }
-
-/* Keep white/light default for now (dark mode can be reintroduced when ready) */
-/*
-@media (prefers-color-scheme: dark) {
-	:root:not([data-theme="light"]):not([data-theme="soft"]):not([data-theme="gray"]):not([data-theme="dim"]) {
-		--color-bg: #0a0a0a;
-		--color-ink: #fbfbfb;
-		--color-muted: rgba(255, 255, 255, 0.65);
-		--color-link: #6b9fff;
-		--color-link-hover: #9bbfff;
-		--color-paper: #1a1a1a;
-		--color-border: rgba(255, 255, 255, 0.2);
-		--color-line: rgba(255, 255, 255, 0.2);
-		--shadow-1: 0 18px 35px rgba(0, 0, 0, 0.4);
-		--shadow-2: 0 45px 90px rgba(0, 0, 0, 0.35);
-	}
-}
-*/
-

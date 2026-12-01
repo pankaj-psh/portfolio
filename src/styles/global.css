@@ -1,13 +1,6 @@
-/**
- * Global styles — Base reset and layout.
- * Imported once in Layout.astro so every page gets the same foundation.
- * Theme variables live in theme.css (imported below).
- */
-
 @import './theme.css';
 @import './fonts.css';
 
-/* Base reset */
 html {
 	margin: 0;
 	padding: 0;
@@ -16,7 +9,7 @@ html {
 	min-height: 100svh;
 	box-sizing: border-box;
 	scroll-behavior: smooth;
-	scrollbar-width: none; /* Firefox */
+	scrollbar-width: none;
 	background-color: var(--color-bg, #fbfbfb);
 	color: var(--color-ink, #0a0a0a);
 	transition: background-color 0.2s ease, color 0.2s ease;
@@ -24,7 +17,7 @@ html {
 }
 
 html::-webkit-scrollbar {
-	display: none; /* Chrome, Safari, Edge */
+	display: none;
 }
 
 *,
@@ -56,12 +49,10 @@ body {
 	transition: opacity 0.8s ease;
 }
 
-/* Let the canvas show through when enabled */
 .dots-canvas-enabled body {
 	background: transparent;
 }
 
-/* Toggle visibility with fade animation */
 .dots-canvas-enabled #dots-canvas {
 	display: block;
 }
@@ -78,11 +69,9 @@ body {
 	font-family: 'Geist', 'Geist Sans', system-ui, sans-serif;
 }
 
-/* Dotted background utility (theme-aware) */
 :root {
 	--dots-color: color-mix(in oklab, var(--color-ink) 16%, transparent);
-	/* Base sizes (in CSS px at 100% zoom). JS will adjust on zoom to keep
-	   dots visually stable in *physical* pixels. */
+
 	--dots-size-base: 10;
 	--dots-radius-base: 1;
 	--dots-size: 1px;
@@ -106,7 +95,6 @@ body {
 	background-color: var(--color-bg);
 }
 
-/* Fixed layer so dots don't move on scroll */
 .bg-dots::before {
 	content: '';
 	position: fixed;
@@ -118,7 +106,6 @@ body {
 	background-position: 0 0;
 }
 
-/* When canvas is active, disable the CSS pattern layer */
 .dots-canvas-enabled .bg-dots::before {
 	background-image: none;
 }
@@ -126,4 +113,3 @@ body {
 .dots-canvas-enabled .bg-dots {
 	background-color: transparent;
 }
-

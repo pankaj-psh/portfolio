@@ -2,7 +2,6 @@
 	display: contents;
 }
 
-/* Work section (Frame 3) */
 .work-heading {
 	margin: 0;
 	position: absolute;
@@ -40,7 +39,6 @@
 	overflow-wrap: break-word;
 }
 
-/* Accordion list */
 .work-accordion-list {
 	margin-top: 48px;
 	display: flex;
@@ -86,7 +84,6 @@
 	color: var(--color-ink, #000000);
 }
 
-/* Bottom separator for Work section */
 .work-divider {
 	position: absolute;
 	top: 3510px;
@@ -97,7 +94,6 @@
 	transition: background-color 0.2s ease;
 }
 
-/* Responsive scaling for viewports below 1440px */
 @media (max-width: 1440px) {
 	.work-heading {
 		top: clamp(2040px, 202.1vw, 2910px);

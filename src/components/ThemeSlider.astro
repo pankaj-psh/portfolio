@@ -1,9 +1,4 @@
 ---
-/**
- * ThemeSlider Component — 40-segment swatch slider (UI only for preview)
- * Adapted from blog_notera. Interactivity allows dragging/clicking the indicator,
- * with actual theme-switching functionality disabled for initial UI review.
- */
 import '../styles/theme-slider.css';
 ---
 
@@ -67,7 +62,6 @@ import '../styles/theme-slider.css';
 			} catch (e) {}
 		}
 
-		// Initialize from data-theme-level or localStorage
 		const levelAttr = document.documentElement.getAttribute('data-theme-level');
 		if (levelAttr !== null) {
 			const n = parseInt(levelAttr, 10);
@@ -83,7 +77,6 @@ import '../styles/theme-slider.css';
 		}
 		setIndex(selectedIndex);
 
-		// Initial indicator placement
 		updateIndicator();
 		requestAnimationFrame(updateIndicator);
 		window.addEventListener('load', updateIndicator);
@@ -128,7 +121,6 @@ import '../styles/theme-slider.css';
 			bar.classList.remove('is-dragging');
 		});
 
-		// Touch drag support
 		bar.addEventListener('touchstart', (e: TouchEvent) => {
 			if (!e.touches || e.touches.length === 0) return;
 			dragging = true;

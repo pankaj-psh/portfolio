@@ -1,4 +1,3 @@
-/* Footer Section */
 .footer-section {
 	position: absolute;
 	top: 5190px;
@@ -10,7 +9,6 @@
 	flex-direction: column;
 }
 
-/* Big Name Title */
 .footer-name {
 	margin: 0 0 24px 0;
 	font-family: 'Cormorant Garamond', Georgia, serif;
@@ -21,7 +19,6 @@
 	color: var(--color-ink, #000000);
 }
 
-/* 3-Column Navigation Grid */
 .footer-nav-grid {
 	display: grid;
 	grid-template-columns: 155px 108px auto;
@@ -35,7 +32,6 @@
 	gap: 12px;
 }
 
-/* Social link (Column 1) */
 .footer-social-link {
 	display: inline-flex;
 	align-items: center;
@@ -73,7 +69,6 @@
 	filter: invert(1);
 }
 
-/* Nav links (Home, Work, Projects, About, Contact, Resume, Blogs) */
 .footer-nav-link {
 	display: inline-flex;
 	align-items: center;
@@ -84,7 +79,7 @@
 	color: var(--color-ink, #000000);
 	text-decoration: none;
 	cursor: pointer;
-	/* No font, weight, or opacity change on hover */
+
 	opacity: 1;
 	transition: none;
 }
@@ -103,7 +98,6 @@
 	line-height: 1;
 }
 
-/* Radio-style SVG indicator — perfectly centered mathematical vector */
 .footer-radio {
 	width: 10px;
 	height: 10px;
@@ -125,24 +119,20 @@
 	transition: opacity 0.12s ease;
 }
 
-/* Default state: active link (Home) shows dot */
 .footer-nav-link[data-active="true"] .footer-radio-dot {
 	opacity: 1;
 }
 
-/* When hover is active in nav grid, hide active link's dot (unless active itself is hovered) */
 .footer-nav-grid.has-hover .footer-nav-link[data-active="true"] .footer-radio-dot,
 .footer-nav-grid:has(.footer-nav-link:hover) .footer-nav-link[data-active="true"] .footer-radio-dot {
 	opacity: 0;
 }
 
-/* The hovered link always displays the dot */
 .footer-nav-link:hover .footer-radio-dot,
 .footer-nav-link.is-hovered .footer-radio-dot {
 	opacity: 1 !important;
 }
 
-/* Sub-footer bottom bar */
 .footer-bottom {
 	display: flex;
 	align-items: center;
@@ -178,7 +168,6 @@
 	opacity: 0.8;
 }
 
-/* Responsive scaling for viewports below 1440px */
 @media (max-width: 1440px) {
 	.footer-section {
 		top: clamp(3640px, 360.4vw, 5190px);
@@ -215,7 +204,6 @@
 	}
 }
 
-/* Mobile responsive */
 @media (max-width: 768px) {
 	.footer-section {
 		display: flex;

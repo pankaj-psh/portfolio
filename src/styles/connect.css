@@ -2,7 +2,6 @@
 	display: contents;
 }
 
-/* Connect section */
 .connect-heading {
 	margin: 0;
 	position: absolute;
@@ -131,7 +130,6 @@
 	cursor: pointer;
 }
 
-/* Footnote */
 .connect-footnote {
 	position: absolute;
 	top: 5100px;
@@ -144,7 +142,6 @@
 	white-space: nowrap;
 }
 
-/* Divider below Connect */
 .connect-divider {
 	position: absolute;
 	top: 5150px;
@@ -155,7 +152,6 @@
 	transition: background-color 0.2s ease;
 }
 
-/* Responsive scaling for viewports below 1440px */
 @media (max-width: 1440px) {
 	.connect-heading {
 		top: clamp(3220px, 325vw, 4680px);
@@ -203,7 +199,6 @@
 	}
 }
 
-/* Mobile responsive */
 @media (max-width: 768px) {
 	.connect-frame {
 		display: flex;

@@ -2,7 +2,6 @@
 	display: contents;
 }
 
-/* Experience section (Frame 4) */
 .experience-heading {
 	margin: 0;
 	position: absolute;
@@ -66,7 +65,7 @@
 
 .experience-desc {
 	margin: 0;
-	padding-left: 70px; /* aligns precisely under the role text (54px + 16px gap) */
+	padding-left: 70px;
 	font-family: 'Courier Prime', monospace;
 	font-weight: 400;
 	font-size: 24px;
@@ -77,7 +76,6 @@
 	overflow-wrap: break-word;
 }
 
-/* Bottom separator for Experience section */
 .experience-divider {
 	position: absolute;
 	top: 4490px;
@@ -88,7 +86,6 @@
 	transition: background-color 0.2s ease;
 }
 
-/* Responsive scaling for viewports below 1440px */
 @media (max-width: 1440px) {
 	.experience-heading {
 		top: clamp(2560px, 256.9vw, 3700px);

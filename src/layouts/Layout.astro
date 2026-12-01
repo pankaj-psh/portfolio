@@ -1,8 +1,4 @@
 ---
-/**
- * Root layout — Single entry for all pages.
- * Includes meta title, favicons, global styles, and right-side scroll dots indicator.
- */
 import '../styles/global.css';
 import site from '../data/site.json';
 
@@ -20,12 +16,12 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 		<link rel="icon" type="image/svg+xml" href={`${baseUrl}favicon-dark.svg`} media="(prefers-color-scheme: dark)" />
 		<link rel="icon" href={`${baseUrl}favicon.ico`} />
 		<meta name="generator" content={Astro.generator} />
-		<!-- Preload primary critical fonts locally to eliminate FOUT -->
+
 		<link rel="preload" href={`${baseUrl}fonts/cormorant-garamond-400-normal.woff2`} as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href={`${baseUrl}fonts/courier-prime-400-normal.woff2`} as="font" type="font/woff2" crossorigin />
 		<link rel="preload" href={`${baseUrl}fonts/jost-400-normal.woff2`} as="font" type="font/woff2" crossorigin />
 		<title>{site.meta.title}</title>
-		<!-- Theme initialization (prevents FOUC on reload) -->
+
 		<script is:inline>
 			(function () {
 				try {
@@ -45,7 +41,6 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 	<body>
 		<slot />
 
-		<!-- Custom scroll indicator -->
 		<nav id="scroll-dots" aria-label="Page scroll position">
 			{Array.from({ length: 60 }).map((_, i) => (
 				<button class="scroll-dot" data-index={i} aria-label={`Scroll to position ${i + 1}`} />

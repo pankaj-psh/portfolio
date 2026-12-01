@@ -85,7 +85,6 @@ a.brand-logo:hover {
 	cursor: pointer;
 }
 
-/* Responsive scaling for viewports below 1440px */
 @media (max-width: 1440px) {
 	.site-header {
 		top: clamp(24px, 5vw, 72px);

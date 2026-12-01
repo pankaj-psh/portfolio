@@ -1,9 +1,3 @@
-/**
- * Local self-hosted font definitions
- * Eliminates render-blocking external Google Font network requests and FOUT.
- */
-
-/* Cormorant Garamond */
 @font-face {
 	font-family: 'Cormorant Garamond';
 	font-style: normal;
@@ -28,7 +22,6 @@
 	src: url('../assets/fonts/cormorant-garamond-600-normal.woff2') format('woff2');
 }
 
-/* Courier Prime */
 @font-face {
 	font-family: 'Courier Prime';
 	font-style: normal;
@@ -45,7 +38,6 @@
 	src: url('../assets/fonts/courier-prime-700-normal.woff2') format('woff2');
 }
 
-/* Jost */
 @font-face {
 	font-family: 'Jost';
 	font-style: normal;

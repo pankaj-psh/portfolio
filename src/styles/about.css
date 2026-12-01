@@ -2,7 +2,6 @@
 	display: contents;
 }
 
-/* About heading */
 .about-heading {
 	margin: 0;
 	position: absolute;
@@ -19,7 +18,6 @@
 	text-underline-offset: 4px;
 }
 
-/* About section (Short preview) */
 .about-section {
 	position: absolute;
 	top: 980px;
@@ -55,7 +53,6 @@
 	transition: background-color 0.2s ease;
 }
 
-/* Responsive scaling for viewports below 1440px */
 @media (max-width: 1440px) {
 	.about-heading {
 		top: clamp(610px, 68vw, 980px);
