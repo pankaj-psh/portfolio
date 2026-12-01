@@ -6,7 +6,7 @@
 .work-heading {
 	margin: 0;
 	position: absolute;
-	top: 1770px;
+	top: 2910px;
 	left: 200px;
 	font-family: 'Jost', sans-serif;
 	font-size: 20px;
@@ -21,7 +21,7 @@
 
 .work-section {
 	position: absolute;
-	top: 1770px;
+	top: 2910px;
 	right: 177px;
 	width: 609px;
 	max-width: calc(100% - 220px);
@@ -89,7 +89,7 @@
 /* Bottom separator for Work section */
 .work-divider {
 	position: absolute;
-	top: 2370px;
+	top: 3510px;
 	left: 200px;
 	right: 177px;
 	height: 1px;
@@ -100,13 +100,13 @@
 /* Responsive scaling for viewports below 1440px */
 @media (max-width: 1440px) {
 	.work-heading {
-		top: clamp(1180px, 122.9vw, 1770px);
+		top: clamp(2040px, 202.1vw, 2910px);
 		left: clamp(20px, 13.88vw, 200px);
 		font-size: clamp(14px, 1.39vw, 20px);
 	}
 
 	.work-section {
-		top: clamp(1180px, 122.9vw, 1770px);
+		top: clamp(2040px, 202.1vw, 2910px);
 		right: clamp(20px, 12.29vw, 177px);
 		left: auto;
 		width: min(609px, calc(100% - clamp(40px, 15vw, 220px)));
@@ -123,7 +123,7 @@
 	}
 
 	.work-divider {
-		top: clamp(1580px, 164.5vw, 2370px);
+		top: clamp(2440px, 243.8vw, 3510px);
 		left: clamp(20px, 13.88vw, 200px);
 		right: clamp(20px, 12.29vw, 177px);
 	}

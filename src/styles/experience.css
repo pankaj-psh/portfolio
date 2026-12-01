@@ -6,7 +6,7 @@
 .experience-heading {
 	margin: 0;
 	position: absolute;
-	top: 2560px;
+	top: 3700px;
 	left: 200px;
 	font-family: 'Jost', sans-serif;
 	font-size: 20px;
@@ -21,7 +21,7 @@
 
 .experience-section {
 	position: absolute;
-	top: 2560px;
+	top: 3700px;
 	right: 177px;
 	width: 609px;
 	max-width: calc(100% - 220px);
@@ -80,7 +80,7 @@
 /* Bottom separator for Experience section */
 .experience-divider {
 	position: absolute;
-	top: 3350px;
+	top: 4490px;
 	left: 200px;
 	right: 177px;
 	height: 1px;
@@ -91,13 +91,13 @@
 /* Responsive scaling for viewports below 1440px */
 @media (max-width: 1440px) {
 	.experience-heading {
-		top: clamp(1700px, 177.8vw, 2560px);
+		top: clamp(2560px, 256.9vw, 3700px);
 		left: clamp(20px, 13.88vw, 200px);
 		font-size: clamp(14px, 1.39vw, 20px);
 	}
 
 	.experience-section {
-		top: clamp(1700px, 177.8vw, 2560px);
+		top: clamp(2560px, 256.9vw, 3700px);
 		right: clamp(20px, 12.29vw, 177px);
 		left: auto;
 		width: min(609px, calc(100% - clamp(40px, 15vw, 220px)));
@@ -119,7 +119,7 @@
 	}
 
 	.experience-divider {
-		top: clamp(2250px, 232.6vw, 3350px);
+		top: clamp(3110px, 311.8vw, 4490px);
 		left: clamp(20px, 13.88vw, 200px);
 		right: clamp(20px, 12.29vw, 177px);
 	}

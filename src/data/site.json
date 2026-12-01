@@ -12,6 +12,59 @@
 		"p1": "Making things work smoothly behind the scenes, learning something new everyday, and figuring out software architecture is what the routine looks like—driven by a genuine curiosity for how things tick.",
 		"p2": "Spanning DevOps, Git workflows, and personal projects, the day-to-day toolkit leans on Python, JSON, automation, and hands-on building"
 	},
+	"skillsSection": {
+		"title": "Skills",
+		"items": [
+			{
+				"name": "Python & Django",
+				"tools": "Django REST Framework, ORM, Migrations, Signals, Middleware, Admin, Pytest"
+			},
+			{
+				"name": "FastAPI & Async APIs",
+				"tools": "FastAPI, Flask, Pydantic, AsyncIO, REST APIs, SSE, WebSockets, Uvicorn"
+			},
+			{
+				"name": "System Logic & Auth",
+				"tools": "JWT, OAuth2, RBAC, PRG Pattern, Idempotency, Snapshot Models, Audit Logs"
+			},
+			{
+				"name": "Queues, Crons & Caching",
+				"tools": "Celery, Redis, Redis Streams, RabbitMQ, Cron Jobs, Rate Limiting, Retries"
+			},
+			{
+				"name": "Relational Databases",
+				"tools": "PostgreSQL, MySQL, SQLite, Indexing, Query Tuning, Transactions, Pooling"
+			},
+			{
+				"name": "NoSQL & Search",
+				"tools": "MongoDB, DynamoDB, Elasticsearch, Aggregation Pipelines, Schema Design"
+			},
+			{
+				"name": "Data & ETL Pipelines",
+				"tools": "Pandas, NumPy, Batch Processing, CSV/Excel Engines, PDF Pipelines, ETL"
+			},
+			{
+				"name": "Go & CLI Tooling",
+				"tools": "Go (Golang), Gin, Goroutines, CLI Utilities, JSON/YAML Parsers, gRPC"
+			},
+			{
+				"name": "Backend QA & DevOps",
+				"tools": "Docker, AWS (EC2, S3, RDS, Lambda, VPC), GitHub Actions, CI/CD, Linux"
+			},
+			{
+				"name": "Testing & Reliability",
+				"tools": "Playwright, Jest, Postman, Isolated Seeding, Root-Cause Debugging, Git"
+			},
+			{
+				"name": "LLMs, Vision & APIs",
+				"tools": "Meta DINOv2, Gemini, GPT, Mistral, Llama, Stripe Billing, Freshdesk API"
+			},
+			{
+				"name": "Web & JS Integration",
+				"tools": "JavaScript, TypeScript, React.js, Next.js, Node.js, Express, Astro"
+			}
+		]
+	},
 	"workSection": {
 		"title": "Work",
 		"intro": "I focus on reliable production software—from multi-portal architecture and automated deployments to processing and managing large-scale data workflows.",

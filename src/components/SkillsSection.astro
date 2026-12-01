@@ -1,0 +1,66 @@
+---
+/**
+ * SkillsSection Component — Left Heading + Right 609px 2-Column Hairline Table
+ * Matches About, Work, Experience, and Connect left/right rail alignment.
+ */
+import site from '../data/site.json';
+import '../styles/skills.css';
+
+const { title = 'Skills', items = [] } = site.skillsSection || {};
+---
+
+<div class="skills-frame" id="skills">
+	<h2 class="skills-heading">{title}</h2>
+
+	<section class="skills-section" aria-label="Technical Skills">
+		<div class="skills-table" role="list">
+			{items.map((item) => (
+				<div class="skills-row" role="listitem">
+					<span class="skills-name">{item.name}</span>
+					<span class="skills-tools">{item.tools}</span>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<div class="skills-divider" aria-hidden="true"></div>
+</div>
+
+<script is:inline>
+	function syncSkillsDivider() {
+		if (window.innerWidth <= 768) return;
+
+		const divider = document.querySelector('.skills-divider');
+		const section = document.querySelector('.skills-section');
+		const heading = document.querySelector('.skills-heading');
+		const themeBtn = document.querySelector('.theme-btn');
+		const logo = document.querySelector('.brand-logo');
+		const canvas = document.querySelector('.page-canvas');
+		if (!canvas) return;
+
+		const canvasRect = canvas.getBoundingClientRect();
+		if (themeBtn) {
+			const themeRect = themeBtn.getBoundingClientRect();
+			const rightOffset = Math.max(0, canvasRect.right - themeRect.right);
+			if (divider) divider.style.right = `${rightOffset}px`;
+			if (section) section.style.right = `${rightOffset}px`;
+		}
+		if (logo) {
+			const logoRect = logo.getBoundingClientRect();
+			const leftOffset = Math.max(0, logoRect.left - canvasRect.left);
+			if (divider) divider.style.left = `${leftOffset}px`;
+			if (heading) heading.style.left = `${leftOffset}px`;
+		}
+	}
+
+	let lastSkillsWidth = window.innerWidth;
+	window.addEventListener('resize', () => {
+		if (window.innerWidth <= 768 && lastSkillsWidth <= 768) return;
+		if (window.innerWidth === lastSkillsWidth) return;
+		lastSkillsWidth = window.innerWidth;
+		syncSkillsDivider();
+	}, { passive: true });
+	window.addEventListener('load', syncSkillsDivider);
+	document.addEventListener('DOMContentLoaded', syncSkillsDivider);
+	syncSkillsDivider();
+</script>
