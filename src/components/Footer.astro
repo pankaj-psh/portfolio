@@ -3,10 +3,6 @@ import { execSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { Image } from 'astro:assets';
 import site from '../data/site.json';
 import GitHubIcon from '../assets/icon/GitHub.svg';
@@ -51,42 +47,7 @@ try {
 	}).trim();
 	const formatted = formatDateIST(gitIso);
 	if (formatted) resolvedLastUpdate = formatted;
-} catch {
-
-}
-
-const githubRepo = 'pankaj-psh/portfolio';
-
-function formatDateIST(isoDate: string): string | null {
-	const parsed = new Date(isoDate);
-	if (Number.isNaN(parsed.getTime())) return null;
-	return new Intl.DateTimeFormat('en-CA', {
-		timeZone: 'Asia/Kolkata',
-		year: 'numeric',
-		month: '2-digit',
-		day: '2-digit',
-	}).format(parsed);
-}
-
-let resolvedLastUpdate = lastUpdate;
-try {
-	let dir = fileURLToPath(new URL('.', import.meta.url));
-	for (let i = 0; i < 5; i++) {
-		if (existsSync(path.join(dir, '.git'))) break;
-		const parent = path.dirname(dir);
-		if (parent === dir) break;
-		dir = parent;
-	}
-	const gitIso = execSync('git log -1 --format=%cI', {
-		cwd: dir,
-		encoding: 'utf8',
-		stdio: ['ignore', 'pipe', 'ignore'],
-	}).trim();
-	const formatted = formatDateIST(gitIso);
-	if (formatted) resolvedLastUpdate = formatted;
-} catch {
-	// Fall back to site.json lastUpdate if git metadata is unavailable
-}
+} catch {}
 
 const githubRepo = 'pankaj-psh/portfolio';
 
@@ -102,7 +63,6 @@ const socialIcons: Record<string, ImageMetadata> = {
 	<h2 class="footer-name">{name}</h2>
 
 	<div class="footer-nav-grid">
-
 		<div class="footer-col" aria-label="Social Links">
 			{socials.map((item: { name: string; icon: string; url: string }) => (
 				<a href={item.url} class="footer-social-link" target="_blank" rel="noopener noreferrer">
