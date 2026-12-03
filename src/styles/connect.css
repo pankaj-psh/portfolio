@@ -5,7 +5,7 @@
 .connect-heading {
 	margin: 0;
 	position: absolute;
-	top: 4680px;
+	top: 4880px;
 	left: 200px;
 	font-family: 'Jost', sans-serif;
 	font-size: 20px;
@@ -20,7 +20,7 @@
 
 .connect-section {
 	position: absolute;
-	top: 4680px;
+	top: 4880px;
 	right: 177px;
 	width: 609px;
 	max-width: calc(100% - 220px);
@@ -132,7 +132,7 @@
 
 .connect-footnote {
 	position: absolute;
-	top: 5100px;
+	top: 5300px;
 	left: 200px;
 	margin: 0;
 	font-family: 'Jost', sans-serif;
@@ -144,7 +144,7 @@
 
 .connect-divider {
 	position: absolute;
-	top: 5150px;
+	top: 5350px;
 	left: 200px;
 	right: 177px;
 	height: 1px;
@@ -154,13 +154,13 @@
 
 @media (max-width: 1440px) {
 	.connect-heading {
-		top: clamp(3220px, 325vw, 4680px);
+		top: clamp(3390px, 338.9vw, 4880px);
 		left: clamp(20px, 13.88vw, 200px);
 		font-size: clamp(14px, 1.39vw, 20px);
 	}
 
 	.connect-section {
-		top: clamp(3220px, 325vw, 4680px);
+		top: clamp(3390px, 338.9vw, 4880px);
 		right: clamp(20px, 12.29vw, 177px);
 		left: auto;
 		width: min(609px, calc(100% - clamp(40px, 15vw, 220px)));
@@ -187,13 +187,13 @@
 	}
 
 	.connect-footnote {
-		top: clamp(3580px, 354.2vw, 5100px);
+		top: clamp(3750px, 368.1vw, 5300px);
 		left: clamp(20px, 13.88vw, 200px);
 		font-size: clamp(12px, 0.97vw, 14px);
 	}
 
 	.connect-divider {
-		top: clamp(3620px, 357.6vw, 5150px);
+		top: clamp(3790px, 371.5vw, 5350px);
 		left: clamp(20px, 13.88vw, 200px);
 		right: clamp(20px, 12.29vw, 177px);
 	}

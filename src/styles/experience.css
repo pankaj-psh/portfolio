@@ -5,7 +5,7 @@
 .experience-heading {
 	margin: 0;
 	position: absolute;
-	top: 3700px;
+	top: 3900px;
 	left: 200px;
 	font-family: 'Jost', sans-serif;
 	font-size: 20px;
@@ -20,7 +20,7 @@
 
 .experience-section {
 	position: absolute;
-	top: 3700px;
+	top: 3900px;
 	right: 177px;
 	width: 609px;
 	max-width: calc(100% - 220px);
@@ -78,7 +78,7 @@
 
 .experience-divider {
 	position: absolute;
-	top: 4490px;
+	top: 4690px;
 	left: 200px;
 	right: 177px;
 	height: 1px;
@@ -88,13 +88,13 @@
 
 @media (max-width: 1440px) {
 	.experience-heading {
-		top: clamp(2560px, 256.9vw, 3700px);
+		top: clamp(2730px, 270.8vw, 3900px);
 		left: clamp(20px, 13.88vw, 200px);
 		font-size: clamp(14px, 1.39vw, 20px);
 	}
 
 	.experience-section {
-		top: clamp(2560px, 256.9vw, 3700px);
+		top: clamp(2730px, 270.8vw, 3900px);
 		right: clamp(20px, 12.29vw, 177px);
 		left: auto;
 		width: min(609px, calc(100% - clamp(40px, 15vw, 220px)));
@@ -116,7 +116,7 @@
 	}
 
 	.experience-divider {
-		top: clamp(3110px, 311.8vw, 4490px);
+		top: clamp(3280px, 325.7vw, 4690px);
 		left: clamp(20px, 13.88vw, 200px);
 		right: clamp(20px, 12.29vw, 177px);
 	}

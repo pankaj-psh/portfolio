@@ -16,52 +16,40 @@
 		"title": "Skills",
 		"items": [
 			{
-				"name": "Python & Django",
-				"tools": "Django REST Framework, ORM, Migrations, Signals, Middleware, Admin, Pytest"
+				"name": "Programming Languages",
+				"tools": "Python, Go, JavaScript, TypeScript"
 			},
 			{
-				"name": "FastAPI & Async APIs",
-				"tools": "FastAPI, Flask, Pydantic, AsyncIO, REST APIs, SSE, WebSockets, Uvicorn"
+				"name": "Backend & API Engineering",
+				"tools": "Django, DRF, FastAPI, Flask, Node.js, Express, REST APIs, WebSockets, SSE"
 			},
 			{
-				"name": "System Logic & Auth",
-				"tools": "JWT, OAuth2, RBAC, PRG Pattern, Idempotency, Snapshot Models, Audit Logs"
+				"name": "Software Architecture & Security",
+				"tools": "Design Patterns, ORM, JWT, OAuth2, RBAC, Idempotency, Audit Logs, Middleware"
 			},
 			{
-				"name": "Queues, Crons & Caching",
+				"name": "Database Engineering",
+				"tools": "PostgreSQL, MySQL, SQLite, MongoDB, DynamoDB, Elasticsearch, Indexing, Query Optimization, Transactions"
+			},
+			{
+				"name": "Distributed Systems & Processing",
 				"tools": "Celery, Redis, Redis Streams, RabbitMQ, Cron Jobs, Rate Limiting, Retries"
 			},
 			{
-				"name": "Relational Databases",
-				"tools": "PostgreSQL, MySQL, SQLite, Indexing, Query Tuning, Transactions, Pooling"
+				"name": "Cloud & Infrastructure",
+				"tools": "Docker, AWS (EC2, S3, RDS, Lambda, VPC), Linux, CI/CD, GitHub Actions"
 			},
 			{
-				"name": "NoSQL & Search",
-				"tools": "MongoDB, DynamoDB, Elasticsearch, Aggregation Pipelines, Schema Design"
+				"name": "Testing & Software Quality",
+				"tools": "Pytest, Playwright, Jest, Postman, Isolated Testing, Debugging, Root-Cause Analysis"
 			},
 			{
-				"name": "Data & ETL Pipelines",
-				"tools": "Pandas, NumPy, Batch Processing, CSV/Excel Engines, PDF Pipelines, ETL"
+				"name": "Data Engineering & AI",
+				"tools": "Pandas, NumPy, ETL, Batch Processing, CSV/Excel, PDF Pipelines, LLMs, Meta DINOv2, Multi-Agent Systems, Open-Source Models"
 			},
 			{
-				"name": "Go & CLI Tooling",
-				"tools": "Go (Golang), Gin, Goroutines, CLI Utilities, JSON/YAML Parsers, gRPC"
-			},
-			{
-				"name": "Backend QA & DevOps",
-				"tools": "Docker, AWS (EC2, S3, RDS, Lambda, VPC), GitHub Actions, CI/CD, Linux"
-			},
-			{
-				"name": "Testing & Reliability",
-				"tools": "Playwright, Jest, Postman, Isolated Seeding, Root-Cause Debugging, Git"
-			},
-			{
-				"name": "LLMs, Vision & APIs",
-				"tools": "Meta DINOv2, Gemini, GPT, Mistral, Llama, Stripe Billing, Freshdesk API"
-			},
-			{
-				"name": "Web & JS Integration",
-				"tools": "JavaScript, TypeScript, React.js, Next.js, Node.js, Express, Astro"
+				"name": "Web Technologies & Integrations",
+				"tools": "React, Next.js, Astro, Stripe, Freshdesk API"
 			}
 		]
 	},

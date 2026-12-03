@@ -35,10 +35,10 @@
 
 .skills-row {
 	display: grid;
-	grid-template-columns: 215px 1fr;
+	grid-template-columns: 260px 1fr;
 	align-items: baseline;
 	gap: 20px;
-	padding: 11px 0;
+	padding: 12px 0;
 	border-bottom: 1px solid var(--color-border, rgba(0, 0, 0, 0.2));
 	transition: opacity 0.15s ease, border-color 0.2s ease;
 }
@@ -59,7 +59,7 @@
 .skills-name {
 	font-family: 'Jost', sans-serif;
 	font-weight: 400;
-	font-size: 18px;
+	font-size: 24px;
 	line-height: 1.35;
 	letter-spacing: 0;
 	color: var(--color-ink, #000000);
@@ -68,8 +68,8 @@
 .skills-tools {
 	font-family: 'Courier Prime', monospace;
 	font-weight: 400;
-	font-size: 14px;
-	line-height: 1.45;
+	font-size: 18px;
+	line-height: 1.5;
 	letter-spacing: 0;
 	color: var(--color-muted, rgba(0, 0, 0, 0.65));
 	overflow-wrap: break-word;
@@ -77,7 +77,7 @@
 
 .skills-divider {
 	position: absolute;
-	top: 2720px;
+	top: 2920px;
 	left: 200px;
 	right: 177px;
 	height: 1px;
@@ -100,21 +100,21 @@
 	}
 
 	.skills-row {
-		grid-template-columns: clamp(150px, 14.9vw, 215px) 1fr;
+		grid-template-columns: clamp(180px, 18.05vw, 260px) 1fr;
 		gap: clamp(12px, 1.39vw, 20px);
-		padding: clamp(8px, 0.76vw, 11px) 0;
+		padding: clamp(9px, 0.83vw, 12px) 0;
 	}
 
 	.skills-name {
-		font-size: clamp(14px, 1.25vw, 18px);
+		font-size: clamp(16px, 1.67vw, 24px);
 	}
 
 	.skills-tools {
-		font-size: clamp(11.5px, 0.97vw, 14px);
+		font-size: clamp(14px, 1.25vw, 18px);
 	}
 
 	.skills-divider {
-		top: clamp(1920px, 188.9vw, 2720px);
+		top: clamp(2090px, 202.8vw, 2920px);
 		left: clamp(20px, 13.88vw, 200px);
 		right: clamp(20px, 12.29vw, 177px);
 	}
@@ -160,19 +160,28 @@
 		justify-content: center;
 	}
 
+	.skills-table {
+		gap: 22px;
+	}
+
 	.skills-row {
 		grid-template-columns: 1fr;
-		gap: 8px;
-		padding: 16px 0;
+		gap: 6px;
+		padding: 0;
+		border-bottom: none;
 	}
 
 	.skills-name {
-		font-size: clamp(15px, 4vw, 17px);
+		font-size: clamp(17px, 4.5vw, 19px);
+		font-weight: 500;
+		line-height: 1.35;
 	}
 
 	.skills-tools {
-		font-size: clamp(12.5px, 3.4vw, 14px);
-		line-height: 1.55;
+		font-size: clamp(15.5px, 4.2vw, 17.5px);
+		line-height: 1.65;
+		color: var(--color-ink, #000000);
+		opacity: 0.8;
 	}
 
 	.skills-divider {
@@ -197,17 +206,22 @@
 		margin-bottom: 64px;
 	}
 
+	.skills-table {
+		gap: 18px;
+	}
+
 	.skills-row {
-		gap: 6px;
-		padding: 14px 0;
+		gap: 5px;
+		padding: 0;
 	}
 
 	.skills-name {
-		font-size: 14.5px;
+		font-size: 16.5px;
 	}
 
 	.skills-tools {
-		font-size: 12px;
+		font-size: 15px;
+		line-height: 1.6;
 	}
 
 	.skills-divider {

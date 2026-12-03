@@ -1,6 +1,6 @@
 .footer-section {
 	position: absolute;
-	top: 5190px;
+	top: 5390px;
 	left: 200px;
 	width: 932px;
 	max-width: calc(100% - 220px);
@@ -170,7 +170,7 @@
 
 @media (max-width: 1440px) {
 	.footer-section {
-		top: clamp(3640px, 360.4vw, 5190px);
+		top: clamp(3810px, 374.3vw, 5390px);
 		left: clamp(20px, 13.88vw, 200px);
 		width: min(932px, calc(100% - clamp(40px, 15vw, 220px)));
 	}
