@@ -65,6 +65,10 @@
 	color: var(--color-ink, #000000);
 }
 
+.skills-num {
+	display: none;
+}
+
 .skills-tools {
 	font-family: 'Courier Prime', monospace;
 	font-weight: 400;
@@ -172,9 +176,19 @@
 	}
 
 	.skills-name {
+		display: flex;
+		align-items: baseline;
+		gap: 10px;
 		font-size: clamp(17px, 4.5vw, 19px);
 		font-weight: 500;
 		line-height: 1.35;
+	}
+
+	.skills-num {
+		display: inline-block;
+		font-family: 'Courier Prime', monospace;
+		font-weight: 400;
+		flex-shrink: 0;
 	}
 
 	.skills-tools {

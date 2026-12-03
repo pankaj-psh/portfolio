@@ -10,9 +10,12 @@ const { title = 'Skills', items = [] } = site.skillsSection || {};
 
 	<section class="skills-section" aria-label="Technical Skills">
 		<div class="skills-table" role="list">
-			{items.map((item) => (
+			{items.map((item, idx) => (
 				<div class="skills-row" role="listitem">
-					<span class="skills-name">{item.name}</span>
+					<span class="skills-name">
+						<span class="skills-num">{String(idx + 1).padStart(2, '0')}.</span>
+						<span>{item.name}</span>
+					</span>
 					<span class="skills-tools">{item.tools}</span>
 				</div>
 			))}
