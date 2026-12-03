@@ -20,6 +20,9 @@ a.brand-logo {
 	color: var(--color-ink, #000000) !important;
 	text-decoration: none !important;
 	display: inline-block;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
 	transition: opacity 0.2s ease;
 }
 
@@ -47,6 +50,9 @@ a.brand-logo:hover {
 	padding: 0;
 	cursor: pointer;
 	color: inherit;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
 	transition: opacity 0.2s ease;
 }
 
@@ -67,6 +73,10 @@ a.brand-logo:hover {
 	width: 23px;
 	height: 23px;
 	display: block;
+	pointer-events: none;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-user-drag: none;
 }
 
 [data-theme="dark"] .menu-icon,
@@ -83,6 +93,9 @@ a.brand-logo:hover {
 	border: none;
 	padding: 0;
 	cursor: pointer;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
 }
 
 @media (max-width: 1440px) {

@@ -42,6 +42,10 @@
 	height: 22px;
 	margin: 0 3px;
 	object-fit: contain;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-user-drag: none;
+	pointer-events: none;
 }
 
 .hero-time-wrap {
