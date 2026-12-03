@@ -51,12 +51,12 @@ a.brand-logo:hover {
 .menu-btn {
 	display: inline-flex;
 	align-items: center;
-	gap: 2px;
+	gap: 6px;
 	background: none;
 	border: none;
 	padding: 0;
 	cursor: pointer;
-	color: inherit;
+	color: var(--color-ink, #000000);
 	user-select: none;
 	-webkit-user-select: none;
 	-webkit-tap-highlight-color: transparent;
@@ -88,19 +88,26 @@ a.brand-logo:hover {
 }
 
 .menu-icon {
-	width: 23px;
-	height: 23px;
+	width: 14px;
+	height: 14px;
+	margin-top: 2px;
 	display: block;
+	color: inherit;
 	pointer-events: none;
 	user-select: none;
 	-webkit-user-select: none;
-	-webkit-user-drag: none;
-	transform-origin: center;
-	transition: transform 0.2s ease;
 }
 
-.menu-wrap.is-open .menu-icon {
-	transform: rotate(180deg);
+.menu-chevron-up {
+	display: none;
+}
+
+.menu-wrap.is-open .menu-chevron-down {
+	display: none;
+}
+
+.menu-wrap.is-open .menu-chevron-up {
+	display: block;
 }
 
 .menu-dropdown {
@@ -206,12 +213,6 @@ a.brand-logo:hover {
 	opacity: 1 !important;
 }
 
-[data-theme="dark"] .menu-icon,
-[data-theme="dim"] .menu-icon,
-[data-theme="gray"] .menu-icon {
-	filter: invert(1);
-}
-
 .theme-btn {
 	display: inline-flex;
 	align-items: center;
@@ -265,15 +266,16 @@ a.brand-logo:hover {
 		order: 2;
 	}
 	.menu-btn {
-		gap: 3px;
+		gap: 5px;
 	}
 	.menu-label {
 		font-size: 14px;
 		line-height: 18px;
 	}
 	.menu-icon {
-		width: 17px;
-		height: 17px;
+		width: 11px;
+		height: 11px;
+		margin-top: 1px;
 	}
 	.menu-dropdown {
 		top: calc(100% + 10px);
@@ -315,12 +317,15 @@ a.brand-logo:hover {
 	.header-nav {
 		gap: 5px;
 	}
+	.menu-btn {
+		gap: 4px;
+	}
 	.menu-label {
 		font-size: 13.5px;
 	}
 	.menu-icon {
-		width: 16px;
-		height: 16px;
+		width: 10px;
+		height: 10px;
 	}
 	.menu-dropdown {
 		max-width: calc(100vw - 32px);

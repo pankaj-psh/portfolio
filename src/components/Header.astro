@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import dropDownArrow from '../assets/icon/drop-down-arrow.svg';
 import site from '../data/site.json';
 import ThemeSlider from './ThemeSlider.astro';
 import '../styles/header.css';
@@ -26,7 +24,10 @@ const { primaryNav = [], secondaryNav = [] } = site.footerSection || {};
 				aria-controls="header-menu-dropdown"
 			>
 				<span class="menu-label">Menu</span>
-				<Image src={dropDownArrow} alt="" width={23} height={23} loading="eager" class="menu-icon" />
+				<svg class="menu-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+					<path class="menu-chevron-down" d="M2.5 5L7 9.5L11.5 5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+					<path class="menu-chevron-up" d="M2.5 9.5L7 5L11.5 9.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+				</svg>
 			</button>
 
 			<div class="menu-dropdown" id="header-menu-dropdown" role="region" aria-label="Menu links" aria-hidden="true">
