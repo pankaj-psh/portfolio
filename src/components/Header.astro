@@ -1,23 +1,164 @@
 ---
 import { Image } from 'astro:assets';
 import dropDownArrow from '../assets/icon/drop-down-arrow.svg';
+import site from '../data/site.json';
 import ThemeSlider from './ThemeSlider.astro';
 import '../styles/header.css';
 
 const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 	? import.meta.env.BASE_URL
 	: `${import.meta.env.BASE_URL}/`;
+
+const { primaryNav = [], secondaryNav = [] } = site.footerSection || {};
 ---
 
 <header class="site-header">
 	<a href={baseUrl} class="brand-logo" aria-label="Pankaj Sharma Home">pankaj-psh/<br class="logo-break" />portfolio</a>
 
 	<nav class="header-nav" aria-label="Main Navigation">
-		<button type="button" class="menu-btn" aria-label="Toggle menu" aria-expanded="false">
-			<span class="menu-label">Menu</span>
-			<Image src={dropDownArrow} alt="" width={23} height={23} loading="eager" class="menu-icon" />
-		</button>
+		<div class="menu-wrap" id="header-menu-wrap">
+			<button
+				type="button"
+				class="menu-btn"
+				id="header-menu-btn"
+				aria-label="Toggle menu"
+				aria-expanded="false"
+				aria-controls="header-menu-dropdown"
+			>
+				<span class="menu-label">Menu</span>
+				<Image src={dropDownArrow} alt="" width={23} height={23} loading="eager" class="menu-icon" />
+			</button>
+
+			<div class="menu-dropdown" id="header-menu-dropdown" role="region" aria-label="Menu links" aria-hidden="true">
+				<div class="menu-grid">
+					<div class="menu-col">
+						{primaryNav.map((item: { name: string; url: string; active?: boolean }) => (
+							<a href={item.url} class="menu-link" data-active={item.active ? 'true' : 'false'}>
+								<svg class="menu-radio" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+									<circle class="menu-radio-ring" cx="5" cy="5" r="4.5" stroke="currentColor" stroke-width="0.8" />
+									<circle class="menu-radio-dot" cx="5" cy="5" r="2.8" fill="currentColor" />
+								</svg>
+								<span class="menu-link-text">{item.name}</span>
+							</a>
+						))}
+					</div>
+
+					<div class="menu-col">
+						{secondaryNav.map((item: { name: string; url: string; active?: boolean }) => (
+							<a href={item.url} class="menu-link" data-active={item.active ? 'true' : 'false'}>
+								<svg class="menu-radio" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
+									<circle class="menu-radio-ring" cx="5" cy="5" r="4.5" stroke="currentColor" stroke-width="0.8" />
+									<circle class="menu-radio-dot" cx="5" cy="5" r="2.8" fill="currentColor" />
+								</svg>
+								<span class="menu-link-text">{item.name}</span>
+							</a>
+						))}
+					</div>
+				</div>
+			</div>
+		</div>
 
 		<ThemeSlider />
 	</nav>
 </header>
+
+<script is:inline>
+	(function setupHeaderMenu() {
+		const wrap = document.getElementById('header-menu-wrap');
+		const btn = document.getElementById('header-menu-btn');
+		const dropdown = document.getElementById('header-menu-dropdown');
+		if (!wrap || !btn || !dropdown) return;
+
+		const links = dropdown.querySelectorAll('.menu-link');
+		const hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+		let closeTimer = null;
+		let lastHoverOpenAt = 0;
+
+		function clearCloseTimer() {
+			if (closeTimer) {
+				clearTimeout(closeTimer);
+				closeTimer = null;
+			}
+		}
+
+		function setOpen(open) {
+			clearCloseTimer();
+			wrap.classList.toggle('is-open', open);
+			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			dropdown.setAttribute('aria-hidden', open ? 'false' : 'true');
+		}
+
+		function scheduleClose() {
+			clearCloseTimer();
+			closeTimer = setTimeout(() => {
+				setOpen(false);
+			}, 140);
+		}
+
+		wrap.addEventListener('mouseenter', () => {
+			if (!hoverQuery.matches) return;
+			const wasOpen = wrap.classList.contains('is-open');
+			clearCloseTimer();
+			if (!wasOpen) {
+				lastHoverOpenAt = Date.now();
+				setOpen(true);
+			}
+		});
+
+		wrap.addEventListener('mouseleave', () => {
+			if (!hoverQuery.matches) return;
+			scheduleClose();
+		});
+
+		btn.addEventListener('click', (e) => {
+			e.stopPropagation();
+			const isOpen = wrap.classList.contains('is-open');
+			if (isOpen && hoverQuery.matches && Date.now() - lastHoverOpenAt < 350) {
+				return;
+			}
+			setOpen(!isOpen);
+		});
+
+		dropdown.addEventListener('mouseleave', () => {
+			dropdown.classList.remove('has-hover');
+			links.forEach((l) => l.classList.remove('is-hovered'));
+		});
+
+		links.forEach((link) => {
+			link.addEventListener('mouseenter', () => {
+				if (!hoverQuery.matches) return;
+				dropdown.classList.add('has-hover');
+				links.forEach((l) => l.classList.remove('is-hovered'));
+				link.classList.add('is-hovered');
+			});
+
+			link.addEventListener('click', () => {
+				const href = link.getAttribute('href') || '';
+				if (href.startsWith('#')) {
+					links.forEach((l) => l.setAttribute('data-active', 'false'));
+					link.setAttribute('data-active', 'true');
+				}
+				setOpen(false);
+			});
+		});
+
+		document.addEventListener('click', (e) => {
+			if (!wrap.classList.contains('is-open')) return;
+			if (!wrap.contains(e.target)) {
+				setOpen(false);
+			}
+		});
+
+		document.addEventListener('keydown', (e) => {
+			if (e.key === 'Escape' && wrap.classList.contains('is-open')) {
+				setOpen(false);
+				btn.focus();
+			}
+		});
+
+		wrap.addEventListener('focusout', (e) => {
+			if (wrap.contains(e.relatedTarget)) return;
+			setOpen(false);
+		});
+	})();
+</script>
