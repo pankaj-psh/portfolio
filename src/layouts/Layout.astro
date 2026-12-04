@@ -25,6 +25,7 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 		<script is:inline>
 			(function () {
 				try {
+					document.documentElement.classList.add('is-preload');
 					var raw = localStorage.getItem('themeLevel');
 					var level = raw !== null ? parseInt(raw, 10) : 39;
 					if (isNaN(level) || level < 0) level = 0;
@@ -142,5 +143,15 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 		});
 	});
 
-	if (window.innerWidth > 768) setActive(0);
+	if (window.innerWidth > 768) {
+		targetIndex = getTargetIndex();
+		currentIndex = targetIndex;
+		setActive(currentIndex);
+	}
+
+	requestAnimationFrame(() => {
+		requestAnimationFrame(() => {
+			document.documentElement.classList.remove('is-preload');
+		});
+	});
 </script>

@@ -1,9 +1,9 @@
 ---
-import { Image } from 'astro:assets';
-import indiaFlag from '../assets/icon/india.svg';
+import indiaFlagRaw from '../assets/icon/india.svg?raw';
 import site from '../data/site.json';
 import '../styles/hero.css';
 
+const indiaFlagSrc = `data:image/svg+xml;base64,${Buffer.from(indiaFlagRaw).toString('base64')}`;
 const bioParts = site.hero.bio.split('🇮🇳');
 ---
 
@@ -16,7 +16,7 @@ const bioParts = site.hero.bio.split('🇮🇳');
 			<p class="hero-bio">
 				{bioParts.length > 1 ? (
 					<>
-						{bioParts[0].trimEnd()}&nbsp;<Image src={indiaFlag} alt="India Flag" class="hero-flag" width={22} height={22} loading="eager" />{bioParts[1]}
+						{bioParts[0].trimEnd()}&nbsp;<img src={indiaFlagSrc} alt="India Flag" class="hero-flag" width={22} height={22} decoding="sync" fetchpriority="high" />{bioParts[1]}
 					</>
 				) : (
 					site.hero.bio

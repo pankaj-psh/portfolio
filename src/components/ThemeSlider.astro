@@ -19,11 +19,11 @@ import '../styles/theme-slider.css';
 	</div>
 </div>
 
-<script>
+<script is:inline>
 	(function () {
 		const TOTAL = 40;
 		const themes = ['dark', 'dim', 'gray', 'soft', 'light'];
-		function indexToTheme(idx: number): string {
+		function indexToTheme(idx) {
 			return themes[Math.min(4, Math.floor(idx / 8))];
 		}
 
@@ -31,24 +31,24 @@ import '../styles/theme-slider.css';
 		const indicator = document.getElementById('theme-segment-indicator');
 		if (!bar || !indicator) return;
 
-		const buttons = bar.querySelectorAll<HTMLButtonElement>('.theme-segment-btn');
+		const buttons = bar.querySelectorAll('.theme-segment-btn');
 		const gap = 2;
 		let selectedIndex = 39;
 		let dragging = false;
 
-		function getSegmentWidth(): number {
+		function getSegmentWidth() {
 			if (!buttons.length) return 0;
 			return buttons[0].getBoundingClientRect().width;
 		}
 
 		function updateIndicator() {
 			const w = getSegmentWidth();
-			if (!indicator) return;
+			if (!indicator || w <= 0) return;
 			indicator.style.width = `${w}px`;
 			indicator.style.left = `${selectedIndex * (w + gap)}px`;
 		}
 
-		function setIndex(idx: number) {
+		function setIndex(idx) {
 			selectedIndex = Math.max(0, Math.min(TOTAL - 1, idx));
 			buttons.forEach((b, i) => {
 				b.setAttribute('aria-pressed', i === selectedIndex ? 'true' : 'false');
@@ -82,14 +82,14 @@ import '../styles/theme-slider.css';
 		window.addEventListener('load', updateIndicator);
 		setTimeout(updateIndicator, 50);
 
-		function getIndexFromClientX(clientX: number): number {
+		function getIndexFromClientX(clientX) {
 			const rect = bar.getBoundingClientRect();
 			const offsetX = Math.max(0, Math.min(rect.width, clientX - rect.left));
 			const ratio = rect.width > 0 ? offsetX / rect.width : 0;
 			return Math.min(TOTAL - 1, Math.floor(ratio * TOTAL));
 		}
 
-		bar.addEventListener('mousedown', (e: MouseEvent) => {
+		bar.addEventListener('mousedown', (e) => {
 			if (e.button !== 0) return;
 			e.preventDefault();
 			dragging = true;
@@ -98,7 +98,7 @@ import '../styles/theme-slider.css';
 			setIndex(idx);
 		});
 
-		window.addEventListener('mousemove', (e: MouseEvent) => {
+		window.addEventListener('mousemove', (e) => {
 			if (!dragging) return;
 			if ((e.buttons & 1) !== 1) {
 				dragging = false;
@@ -109,7 +109,7 @@ import '../styles/theme-slider.css';
 			setIndex(idx);
 		});
 
-		window.addEventListener('mouseup', (e: MouseEvent) => {
+		window.addEventListener('mouseup', (e) => {
 			if (e.button === 0) {
 				dragging = false;
 				bar.classList.remove('is-dragging');
@@ -121,7 +121,7 @@ import '../styles/theme-slider.css';
 			bar.classList.remove('is-dragging');
 		});
 
-		bar.addEventListener('touchstart', (e: TouchEvent) => {
+		bar.addEventListener('touchstart', (e) => {
 			if (!e.touches || e.touches.length === 0) return;
 			dragging = true;
 			bar.classList.add('is-dragging');
@@ -130,7 +130,7 @@ import '../styles/theme-slider.css';
 			e.preventDefault();
 		}, { passive: false });
 
-		window.addEventListener('touchmove', (e: TouchEvent) => {
+		window.addEventListener('touchmove', (e) => {
 			if (!dragging || !e.touches || e.touches.length === 0) return;
 			const idx = getIndexFromClientX(e.touches[0].clientX);
 			setIndex(idx);
@@ -144,7 +144,7 @@ import '../styles/theme-slider.css';
 
 		buttons.forEach((btn) => {
 			btn.addEventListener('click', () => {
-				const idx = parseInt(btn.getAttribute('data-index') ?? '39', 10);
+				const idx = parseInt(btn.getAttribute('data-index') || '39', 10);
 				setIndex(idx);
 			});
 		});
