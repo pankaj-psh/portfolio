@@ -74,6 +74,11 @@ const { primaryNav = [], secondaryNav = [] } = site.footerSection || {};
 		const hoverQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 		let closeTimer = null;
 		let lastHoverOpenAt = 0;
+		let openScrollY = 0;
+
+		function getScrollY() {
+			return window.scrollY || document.documentElement.scrollTop || 0;
+		}
 
 		function clearCloseTimer() {
 			if (closeTimer) {
@@ -84,6 +89,9 @@ const { primaryNav = [], secondaryNav = [] } = site.footerSection || {};
 
 		function setOpen(open) {
 			clearCloseTimer();
+			if (open) {
+				openScrollY = getScrollY();
+			}
 			wrap.classList.toggle('is-open', open);
 			btn.setAttribute('aria-expanded', open ? 'true' : 'false');
 			dropdown.setAttribute('aria-hidden', open ? 'false' : 'true');
@@ -150,12 +158,34 @@ const { primaryNav = [], secondaryNav = [] } = site.footerSection || {};
 			}
 		});
 
+		document.addEventListener(
+			'touchstart',
+			(e) => {
+				if (!wrap.classList.contains('is-open')) return;
+				if (!wrap.contains(e.target)) {
+					setOpen(false);
+				}
+			},
+			{ passive: true }
+		);
+
 		document.addEventListener('keydown', (e) => {
 			if (e.key === 'Escape' && wrap.classList.contains('is-open')) {
 				setOpen(false);
 				btn.focus();
 			}
 		});
+
+		window.addEventListener(
+			'scroll',
+			() => {
+				if (!wrap.classList.contains('is-open')) return;
+				if (Math.abs(getScrollY() - openScrollY) > 4) {
+					setOpen(false);
+				}
+			},
+			{ passive: true }
+		);
 
 		wrap.addEventListener('focusout', (e) => {
 			if (wrap.contains(e.relatedTarget)) return;
