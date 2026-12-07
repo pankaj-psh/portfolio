@@ -1,0 +1,203 @@
+---
+import site from '../data/site.json';
+import '../styles/blogs.css';
+
+interface BlogItem {
+	title: string;
+	description: string;
+	url: string;
+}
+
+const {
+	title = 'Blogs',
+	moreUrl = 'https://pankaj-psh.github.io/blogs/',
+	items = [],
+} = site.blogsSection || {};
+
+function decodeHtml(str: string): string {
+	return str
+		.replace(/&amp;/g, '&')
+		.replace(/&lt;/g, '<')
+		.replace(/&gt;/g, '>')
+		.replace(/&quot;/g, '"')
+		.replace(/&#39;/g, "'")
+		.replace(/\s+/g, ' ')
+		.trim();
+}
+
+function parseBlogItems(html: string): BlogItem[] {
+	const results: BlogItem[] = [];
+	const itemRegex = /<li class="post-item"[\s\S]*?<a class="post-link"[^>]*href="([^"]+)"[\s\S]*?<span class="post-title"[^>]*>([\s\S]*?)<\/span>[\s\S]*?<p class="post-description"[^>]*>([\s\S]*?)<\/p>/g;
+	let match: RegExpExecArray | null;
+	while ((match = itemRegex.exec(html)) !== null && results.length < 3) {
+		const rawHref = match[1];
+		const url = rawHref.startsWith('http')
+			? rawHref
+			: new URL(rawHref, 'https://pankaj-psh.github.io').toString();
+		results.push({
+			title: decodeHtml(match[2].replace(/<[^>]+>/g, '')),
+			description: decodeHtml(match[3].replace(/<[^>]+>/g, '')),
+			url,
+		});
+	}
+	return results;
+}
+
+let recentBlogs: BlogItem[] = items.slice(0, 3);
+try {
+	const controller = new AbortController();
+	const timer = setTimeout(() => controller.abort(), 3500);
+	const res = await fetch(moreUrl, { signal: controller.signal });
+	clearTimeout(timer);
+	if (res.ok) {
+		const html = await res.text();
+		const parsed = parseBlogItems(html);
+		if (parsed.length > 0) recentBlogs = parsed;
+	}
+} catch {}
+---
+
+<div class="blogs-frame" id="blogs">
+	<h2 class="blogs-heading">{title}</h2>
+
+	<section class="blogs-section" id="blogs-section" aria-label="Recent Blogs" data-feed-url={moreUrl}>
+		<div class="blogs-list" id="blogs-list" role="list">
+			{recentBlogs.map((post, idx) => (
+				<a href={post.url} class="blogs-row" role="listitem" target="_blank" rel="noopener noreferrer">
+					<div class="blogs-row-header">
+						<span class="blogs-title-wrap">
+							<span class="blogs-num">{String(idx + 1).padStart(2, '0')}.</span>
+							<span class="blogs-title">{post.title}</span>
+						</span>
+						<svg class="blogs-row-chevron" width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true">
+							<path d="M1.5 1.5L6.5 7L1.5 12.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</div>
+					<p class="blogs-desc">{post.description}</p>
+				</a>
+			))}
+		</div>
+
+		<a href={moreUrl} class="blogs-more-btn" target="_blank" rel="noopener noreferrer">
+			<span>Read More</span>
+			<svg class="blogs-more-chevron" width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true">
+				<path d="M1.5 1.5L6.5 7L1.5 12.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+			</svg>
+		</a>
+	</section>
+
+	<div class="blogs-divider" aria-hidden="true"></div>
+</div>
+
+<script is:inline>
+	function syncBlogsDivider() {
+		if (window.innerWidth <= 768) return;
+
+		const divider = document.querySelector('.blogs-divider');
+		const section = document.querySelector('.blogs-section');
+		const heading = document.querySelector('.blogs-heading');
+		const themeBtn = document.querySelector('.theme-btn');
+		const logo = document.querySelector('.brand-logo');
+		const canvas = document.querySelector('.page-canvas');
+		if (!canvas) return;
+
+		const canvasRect = canvas.getBoundingClientRect();
+		if (themeBtn) {
+			const themeRect = themeBtn.getBoundingClientRect();
+			const rightOffset = Math.max(0, canvasRect.right - themeRect.right);
+			if (divider) divider.style.right = `${rightOffset}px`;
+			if (section) section.style.right = `${rightOffset}px`;
+		}
+		if (logo) {
+			const logoRect = logo.getBoundingClientRect();
+			const leftOffset = Math.max(0, logoRect.left - canvasRect.left);
+			if (divider) divider.style.left = `${leftOffset}px`;
+			if (heading) heading.style.left = `${leftOffset}px`;
+		}
+	}
+
+	function renderBlogRows(listEl, posts) {
+		if (!listEl || !Array.isArray(posts) || posts.length === 0) return;
+		const rows = listEl.querySelectorAll('.blogs-row');
+		posts.slice(0, 3).forEach((post, idx) => {
+			let row = rows[idx];
+			if (!row) return;
+			row.setAttribute('href', post.url);
+			const numEl = row.querySelector('.blogs-num');
+			const titleEl = row.querySelector('.blogs-title');
+			const descEl = row.querySelector('.blogs-desc');
+			if (numEl) numEl.textContent = `${String(idx + 1).padStart(2, '0')}.`;
+			if (titleEl) titleEl.textContent = post.title;
+			if (descEl) descEl.textContent = post.description;
+		});
+	}
+
+	async function syncRecentBlogs() {
+		const section = document.getElementById('blogs-section');
+		const listEl = document.getElementById('blogs-list');
+		if (!section || !listEl) return;
+		if (section.dataset.synced === '1') return;
+		section.dataset.synced = '1';
+		const feedUrl = section.getAttribute('data-feed-url');
+		if (!feedUrl) return;
+
+		const cacheKey = `recentBlogs:${feedUrl}`;
+		const cacheTtlMs = 10 * 60 * 1000;
+		try {
+			const cachedRaw = sessionStorage.getItem(cacheKey);
+			if (cachedRaw) {
+				const cached = JSON.parse(cachedRaw);
+				if (Array.isArray(cached?.posts) && cached.posts.length > 0 && Date.now() - cached.ts < cacheTtlMs) {
+					renderBlogRows(listEl, cached.posts);
+					return;
+				}
+			}
+		} catch {}
+
+		try {
+			const res = await fetch(feedUrl, { mode: 'cors' });
+			if (!res.ok) return;
+			const html = await res.text();
+			const doc = new DOMParser().parseFromString(html, 'text/html');
+			const postNodes = doc.querySelectorAll('.post-item');
+			const posts = [];
+			for (let i = 0; i < postNodes.length && posts.length < 3; i++) {
+				const node = postNodes[i];
+				const link = node.querySelector('a.post-link');
+				const titleNode = node.querySelector('.post-title');
+				const descNode = node.querySelector('.post-description');
+				if (!link || !titleNode) continue;
+				const rawHref = link.getAttribute('href') || '';
+				const url = rawHref.startsWith('http')
+					? rawHref
+					: new URL(rawHref, 'https://pankaj-psh.github.io').toString();
+				posts.push({
+					title: (titleNode.textContent || '').trim(),
+					description: (descNode ? descNode.textContent || '' : '').trim(),
+					url,
+				});
+			}
+			if (posts.length > 0) {
+				renderBlogRows(listEl, posts);
+				try {
+					sessionStorage.setItem(cacheKey, JSON.stringify({ posts, ts: Date.now() }));
+				} catch {}
+			}
+		} catch {}
+	}
+
+	let lastBlogsWidth = window.innerWidth;
+	window.addEventListener('resize', () => {
+		if (window.innerWidth <= 768 && lastBlogsWidth <= 768) return;
+		if (window.innerWidth === lastBlogsWidth) return;
+		lastBlogsWidth = window.innerWidth;
+		syncBlogsDivider();
+	}, { passive: true });
+	window.addEventListener('load', syncBlogsDivider);
+	document.addEventListener('DOMContentLoaded', () => {
+		syncBlogsDivider();
+		syncRecentBlogs();
+	});
+	syncBlogsDivider();
+	syncRecentBlogs();
+</script>

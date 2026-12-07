@@ -6,6 +6,7 @@ import AboutShort from '../components/AboutShort.astro';
 import SkillsSection from '../components/SkillsSection.astro';
 import WorkSection from '../components/WorkSection.astro';
 import ExperienceSection from '../components/ExperienceSection.astro';
+import BlogsSection from '../components/BlogsSection.astro';
 import ConnectSection from '../components/ConnectSection.astro';
 import Footer from '../components/Footer.astro';
 ---
@@ -18,6 +19,7 @@ import Footer from '../components/Footer.astro';
 		<SkillsSection />
 		<WorkSection />
 		<ExperienceSection />
+		<BlogsSection />
 		<ConnectSection />
 		<Footer />
 	</main>
@@ -27,7 +29,7 @@ import Footer from '../components/Footer.astro';
 	.page-canvas {
 		width: 100%;
 		max-width: 1440px;
-		min-height: 5160px;
+		min-height: 5950px;
 		margin: 0 auto;
 		position: relative;
 		box-sizing: border-box;
@@ -36,7 +38,7 @@ import Footer from '../components/Footer.astro';
 
 	@media (max-width: 1440px) {
 		.page-canvas {
-			min-height: clamp(3580px, 358.3vw, 5160px);
+			min-height: clamp(4130px, 413.2vw, 5950px);
 		}
 	}
 

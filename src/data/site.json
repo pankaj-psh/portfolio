@@ -99,6 +99,27 @@
 			}
 		]
 	},
+	"blogsSection": {
+		"title": "Blogs",
+		"moreUrl": "https://pankaj-psh.github.io/blogs/",
+		"items": [
+			{
+				"title": "Architecting Low-Latency ETA Calculation: Third-Party Routing & Local Caching",
+				"description": "A deep dive into building a high-throughput, low-latency ETA calculation architecture using self-hosted OSRM, Uber H3 spatial indexing, and ML post-processing.",
+				"url": "https://pankaj-psh.github.io/blogs/blog/low-latency-eta-calculation"
+			},
+			{
+				"title": "Design and Architecture of a Scalable Search Autocomplete System",
+				"description": "A practical guide to designing a high-throughput, low-latency search autocomplete system that handles billions of queries.",
+				"url": "https://pankaj-psh.github.io/blogs/blog/scalable-search-autocomplete-system-design"
+			},
+			{
+				"title": "Understanding How GPT Models Work — A Deep Yet Intuitive Guide",
+				"description": "A deep dive into how GPT models work under the hood, from tokenization and embeddings to self-attention and next-token prediction.",
+				"url": "https://pankaj-psh.github.io/blogs/blog/understanding-how-gpt-models-work"
+			}
+		]
+	},
 	"connectSection": {
 		"title": "Connect",
 		"heading": "Let's get in touch",
