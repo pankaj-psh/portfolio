@@ -27,14 +27,66 @@
 	flex: 1;
 }
 
+.skills-page-top {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 20px;
+	margin-bottom: 40px;
+}
+
 .skills-page-title {
-	margin: 0 0 40px 0;
+	margin: 0;
 	font-family: 'Cormorant Garamond', Georgia, serif;
 	font-weight: 400;
 	font-size: 88px;
 	line-height: 0.95;
 	letter-spacing: 0;
 	color: var(--color-ink, #000000);
+}
+
+.skills-back-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 12px;
+	margin-bottom: 12px;
+	padding: 9px 22px 9px 18px;
+	font-family: 'Jost', sans-serif;
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.2;
+	color: var(--color-ink, #000000);
+	background: transparent;
+	border: 1px solid var(--color-border, rgba(0, 0, 0, 0.2));
+	border-color: color-mix(in srgb, var(--color-ink, #000000) 65%, transparent);
+	border-radius: 9999px;
+	text-decoration: none;
+	flex-shrink: 0;
+	user-select: none;
+	-webkit-user-select: none;
+	-webkit-tap-highlight-color: transparent;
+	transition: opacity 0.15s ease;
+}
+
+.skills-back-btn:hover {
+	opacity: 0.65;
+}
+
+.skills-back-btn:active {
+	opacity: 0.5;
+}
+
+.skills-back-btn:focus-visible {
+	outline: 1px solid var(--color-ink, #000000);
+	outline-offset: 3px;
+}
+
+.skills-back-chevron {
+	width: 8px;
+	height: 14px;
+	display: block;
+	flex-shrink: 0;
+	pointer-events: none;
 }
 
 .skills-page-divider {
@@ -113,9 +165,19 @@
 		padding: clamp(56px, 6.1vw, 88px) clamp(20px, 12.29vw, 177px) 0 clamp(20px, 13.88vw, 200px);
 	}
 
+	.skills-page-top {
+		margin-bottom: clamp(28px, 2.78vw, 40px);
+	}
+
 	.skills-page-title {
 		font-size: clamp(52px, 6.1vw, 88px);
-		margin-bottom: clamp(28px, 2.78vw, 40px);
+	}
+
+	.skills-back-btn {
+		margin-bottom: clamp(6px, 0.83vw, 12px);
+		font-size: clamp(14px, 1.11vw, 16px);
+		padding: clamp(7px, 0.62vw, 9px) clamp(18px, 1.53vw, 22px) clamp(7px, 0.62vw, 9px) clamp(15px, 1.25vw, 18px);
+		gap: clamp(9px, 0.83vw, 12px);
 	}
 
 	.skills-page-row {
@@ -148,9 +210,19 @@
 		padding: 40px 20px 0 20px;
 	}
 
+	.skills-page-top {
+		margin-bottom: 24px;
+	}
+
 	.skills-page-title {
 		font-size: clamp(44px, 12vw, 60px);
-		margin-bottom: 24px;
+	}
+
+	.skills-back-btn {
+		margin-bottom: 6px;
+		font-size: 14.5px;
+		padding: 8px 18px 8px 16px;
+		gap: 10px;
 	}
 
 	.skills-page-table {
@@ -194,6 +266,12 @@
 
 	.skills-page-main {
 		padding: 32px 16px 0 16px;
+	}
+
+	.skills-back-btn {
+		font-size: 14px;
+		padding: 7px 16px 7px 14px;
+		gap: 8px;
 	}
 
 	.skills-page-name {

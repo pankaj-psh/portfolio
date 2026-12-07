@@ -5,6 +5,10 @@ import Footer from '../components/Footer.astro';
 import site from '../data/site.json';
 import '../styles/skills-page.css';
 
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
+
 const { title = 'Skills', items = [] } = site.skillsSection || {};
 ---
 
@@ -13,7 +17,15 @@ const { title = 'Skills', items = [] } = site.skillsSection || {};
 		<Header />
 
 		<main class="skills-page-main" aria-label="Technical Skills">
-			<h1 class="skills-page-title">{title}.</h1>
+			<div class="skills-page-top">
+				<h1 class="skills-page-title">{title}.</h1>
+				<a href={`${baseUrl}#skills`} class="skills-back-btn">
+					<svg class="skills-back-chevron" width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true">
+						<path d="M6.5 1.5L1.5 7L6.5 12.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+					<span>Go Back</span>
+				</a>
+			</div>
 
 			<div class="skills-page-divider" aria-hidden="true"></div>
 
