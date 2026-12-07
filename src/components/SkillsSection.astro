@@ -14,9 +14,11 @@ const { title = 'Skills', summary = '' } = site.skillsSection || {};
 
 	<section class="skills-section" aria-label="Technical Skills">
 		<p class="skills-summary">{summary}</p>
-		<a href={`${baseUrl}skills`} class="skills-more-link">
-			<span>Explore all skills</span>
-			<span class="skills-more-arrow" aria-hidden="true">→</span>
+		<a href={`${baseUrl}skills`} class="skills-more-btn">
+			<span>Read More</span>
+			<svg class="skills-more-chevron" width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true">
+				<path d="M1.5 1.5L6.5 7L1.5 12.5" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" />
+			</svg>
 		</a>
 	</section>
 

@@ -39,36 +39,47 @@
 	overflow-wrap: break-word;
 }
 
-.skills-more-link {
+.skills-more-btn {
 	display: inline-flex;
 	align-items: center;
-	gap: 8px;
+	gap: 12px;
 	margin-top: 28px;
+	padding: 9px 18px 9px 22px;
 	font-family: 'Jost', sans-serif;
 	font-size: 16px;
 	font-weight: 400;
-	line-height: 1.35;
+	line-height: 1.2;
 	color: var(--color-ink, #000000);
-	text-decoration: underline;
-	text-decoration-thickness: 1px;
-	text-underline-offset: 4px;
+	background: transparent;
+	border: 1px solid var(--color-border, rgba(0, 0, 0, 0.2));
+	border-color: color-mix(in srgb, var(--color-ink, #000000) 65%, transparent);
+	border-radius: 9999px;
+	text-decoration: none;
 	user-select: none;
 	-webkit-user-select: none;
 	-webkit-tap-highlight-color: transparent;
 	transition: opacity 0.15s ease;
 }
 
-.skills-more-link:hover {
-	opacity: 0.72;
+.skills-more-btn:hover {
+	opacity: 0.65;
 }
 
-.skills-more-arrow {
-	display: inline-block;
-	transition: transform 0.15s ease;
+.skills-more-btn:active {
+	opacity: 0.5;
 }
 
-.skills-more-link:hover .skills-more-arrow {
-	transform: translateX(3px);
+.skills-more-btn:focus-visible {
+	outline: 1px solid var(--color-ink, #000000);
+	outline-offset: 3px;
+}
+
+.skills-more-chevron {
+	width: 8px;
+	height: 14px;
+	display: block;
+	flex-shrink: 0;
+	pointer-events: none;
 }
 
 .skills-divider {
@@ -99,9 +110,11 @@
 		font-size: clamp(16px, 1.67vw, 24px);
 	}
 
-	.skills-more-link {
+	.skills-more-btn {
 		margin-top: clamp(18px, 1.94vw, 28px);
 		font-size: clamp(14px, 1.11vw, 16px);
+		padding: clamp(7px, 0.62vw, 9px) clamp(15px, 1.25vw, 18px) clamp(7px, 0.62vw, 9px) clamp(18px, 1.53vw, 22px);
+		gap: clamp(9px, 0.83vw, 12px);
 	}
 
 	.skills-divider {
@@ -156,9 +169,11 @@
 		line-height: 1.55;
 	}
 
-	.skills-more-link {
+	.skills-more-btn {
 		margin-top: 22px;
-		font-size: 15px;
+		font-size: 14.5px;
+		padding: 8px 16px 8px 18px;
+		gap: 10px;
 		align-self: flex-start;
 	}
 
@@ -188,8 +203,10 @@
 		line-height: 1.55;
 	}
 
-	.skills-more-link {
+	.skills-more-btn {
 		margin-top: 18px;
 		font-size: 14px;
+		padding: 7px 14px 7px 16px;
+		gap: 8px;
 	}
 }
