@@ -14,6 +14,7 @@
 	},
 	"skillsSection": {
 		"title": "Skills",
+		"summary": "I primarily work with Python and JavaScript, building backend applications and REST APIs using Django, DRF, and FastAPI. I have experience with design patterns, ORM, PostgreSQL, and MySQL, along with background processing using Celery and Redis. I also work with GitHub Actions, Pytest, Playwright, debugging, and data processing libraries like Pandas and NumPy, with some exposure to Next.js.",
 		"items": [
 			{
 				"name": "Programming Languages",

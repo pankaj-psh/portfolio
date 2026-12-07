@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+import '../styles/skills-page.css';
+
+const { title = 'Skills', items = [] } = site.skillsSection || {};
+---
+
+<Layout title={`${title} — ${site.meta.title}`}>
+	<div class="skills-page page-canvas">
+		<Header />
+
+		<main class="skills-page-main" aria-label="Technical Skills">
+			<h1 class="skills-page-title">{title}.</h1>
+
+			<div class="skills-page-divider" aria-hidden="true"></div>
+
+			<div class="skills-page-table" role="list">
+				{items.map((item, idx) => (
+					<div class="skills-page-row" role="listitem">
+						<span class="skills-page-name">
+							<span class="skills-page-num">{String(idx + 1).padStart(2, '0')}.</span>
+							<span>{item.name}</span>
+						</span>
+						<span class="skills-page-tools">{item.tools}</span>
+					</div>
+				))}
+			</div>
+
+			<div class="skills-page-divider" aria-hidden="true"></div>
+		</main>
+
+		<Footer />
+	</div>
+</Layout>

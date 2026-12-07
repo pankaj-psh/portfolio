@@ -11,6 +11,20 @@ import LinkedInIcon from '../assets/icon/LinkedIn.svg';
 import DiscordIcon from '../assets/icon/Discord.svg';
 import '../styles/footer.css';
 
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '');
+const homePath = baseUrl.replace(/\/+$/, '');
+const isHome = currentPath === homePath;
+
+function resolveNavUrl(url: string): string {
+	if (!isHome && url === '#') return baseUrl;
+	if (!isHome && url.startsWith('#')) return `${baseUrl}${url}`;
+	return url;
+}
+
 const {
 	name = 'Pankaj Sharma.',
 	socials = [],
@@ -78,7 +92,7 @@ const socialIcons: Record<string, ImageMetadata> = {
 
 		<nav class="footer-col" aria-label="Primary Navigation">
 			{primaryNav.map((item: { name: string; url: string; active?: boolean }) => (
-				<a href={item.url} class="footer-nav-link" data-active={item.active ? "true" : "false"}>
+				<a href={resolveNavUrl(item.url)} class="footer-nav-link" data-active={isHome && item.active ? "true" : "false"}>
 					<svg class="footer-radio" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
 						<circle class="footer-radio-ring" cx="5" cy="5" r="4.5" stroke="currentColor" stroke-width="0.8" />
 						<circle class="footer-radio-dot" cx="5" cy="5" r="3" fill="currentColor" />
@@ -90,7 +104,7 @@ const socialIcons: Record<string, ImageMetadata> = {
 
 		<nav class="footer-col" aria-label="Secondary Navigation">
 			{secondaryNav.map((item: { name: string; url: string; active?: boolean }) => (
-				<a href={item.url} class="footer-nav-link" data-active={item.active ? "true" : "false"}>
+				<a href={resolveNavUrl(item.url)} class="footer-nav-link" data-active={isHome && item.active ? "true" : "false"}>
 					<svg class="footer-radio" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
 						<circle class="footer-radio-ring" cx="5" cy="5" r="4.5" stroke="currentColor" stroke-width="0.8" />
 						<circle class="footer-radio-dot" cx="5" cy="5" r="3" fill="currentColor" />

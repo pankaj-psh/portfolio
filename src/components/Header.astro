@@ -7,6 +7,16 @@ const baseUrl = import.meta.env.BASE_URL.endsWith('/')
 	? import.meta.env.BASE_URL
 	: `${import.meta.env.BASE_URL}/`;
 
+const currentPath = Astro.url.pathname.replace(/\/+$/, '');
+const homePath = baseUrl.replace(/\/+$/, '');
+const isHome = currentPath === homePath;
+
+function resolveNavUrl(url: string): string {
+	if (!isHome && url === '#') return baseUrl;
+	if (!isHome && url.startsWith('#')) return `${baseUrl}${url}`;
+	return url;
+}
+
 const { primaryNav = [], secondaryNav = [] } = site.footerSection || {};
 ---
 
@@ -34,7 +44,7 @@ const { primaryNav = [], secondaryNav = [] } = site.footerSection || {};
 				<div class="menu-grid">
 					<div class="menu-col">
 						{primaryNav.map((item: { name: string; url: string; active?: boolean }) => (
-							<a href={item.url} class="menu-link" data-active={item.active ? 'true' : 'false'}>
+							<a href={resolveNavUrl(item.url)} class="menu-link" data-active={isHome && item.active ? 'true' : 'false'}>
 								<svg class="menu-radio" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
 									<circle class="menu-radio-ring" cx="5" cy="5" r="4.5" stroke="currentColor" stroke-width="0.8" />
 									<circle class="menu-radio-dot" cx="5" cy="5" r="2.8" fill="currentColor" />
@@ -46,7 +56,7 @@ const { primaryNav = [], secondaryNav = [] } = site.footerSection || {};
 
 					<div class="menu-col">
 						{secondaryNav.map((item: { name: string; url: string; active?: boolean }) => (
-							<a href={item.url} class="menu-link" data-active={item.active ? 'true' : 'false'}>
+							<a href={resolveNavUrl(item.url)} class="menu-link" data-active={isHome && item.active ? 'true' : 'false'}>
 								<svg class="menu-radio" width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
 									<circle class="menu-radio-ring" cx="5" cy="5" r="4.5" stroke="currentColor" stroke-width="0.8" />
 									<circle class="menu-radio-dot" cx="5" cy="5" r="2.8" fill="currentColor" />

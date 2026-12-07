@@ -5,7 +5,7 @@
 .work-heading {
 	margin: 0;
 	position: absolute;
-	top: 3110px;
+	top: 2560px;
 	left: 200px;
 	font-family: 'Jost', sans-serif;
 	font-size: 20px;
@@ -20,7 +20,7 @@
 
 .work-section {
 	position: absolute;
-	top: 3110px;
+	top: 2560px;
 	right: 177px;
 	width: 609px;
 	max-width: calc(100% - 220px);
@@ -86,7 +86,7 @@
 
 .work-divider {
 	position: absolute;
-	top: 3710px;
+	top: 3160px;
 	left: 200px;
 	right: 177px;
 	height: 1px;
@@ -96,13 +96,13 @@
 
 @media (max-width: 1440px) {
 	.work-heading {
-		top: clamp(2210px, 216vw, 3110px);
+		top: clamp(1780px, 177.8vw, 2560px);
 		left: clamp(20px, 13.88vw, 200px);
 		font-size: clamp(14px, 1.39vw, 20px);
 	}
 
 	.work-section {
-		top: clamp(2210px, 216vw, 3110px);
+		top: clamp(1780px, 177.8vw, 2560px);
 		right: clamp(20px, 12.29vw, 177px);
 		left: auto;
 		width: min(609px, calc(100% - clamp(40px, 15vw, 220px)));
@@ -119,7 +119,7 @@
 	}
 
 	.work-divider {
-		top: clamp(2610px, 257.6vw, 3710px);
+		top: clamp(2195px, 219.4vw, 3160px);
 		left: clamp(20px, 13.88vw, 200px);
 		right: clamp(20px, 12.29vw, 177px);
 	}

@@ -2,24 +2,22 @@
 import site from '../data/site.json';
 import '../styles/skills.css';
 
-const { title = 'Skills', items = [] } = site.skillsSection || {};
+const baseUrl = import.meta.env.BASE_URL.endsWith('/')
+	? import.meta.env.BASE_URL
+	: `${import.meta.env.BASE_URL}/`;
+
+const { title = 'Skills', summary = '' } = site.skillsSection || {};
 ---
 
 <div class="skills-frame" id="skills">
 	<h2 class="skills-heading">{title}</h2>
 
 	<section class="skills-section" aria-label="Technical Skills">
-		<div class="skills-table" role="list">
-			{items.map((item, idx) => (
-				<div class="skills-row" role="listitem">
-					<span class="skills-name">
-						<span class="skills-num">{String(idx + 1).padStart(2, '0')}.</span>
-						<span>{item.name}</span>
-					</span>
-					<span class="skills-tools">{item.tools}</span>
-				</div>
-			))}
-		</div>
+		<p class="skills-summary">{summary}</p>
+		<a href={`${baseUrl}skills`} class="skills-more-link">
+			<span>Explore all skills</span>
+			<span class="skills-more-arrow" aria-hidden="true">→</span>
+		</a>
 	</section>
 
 	<div class="skills-divider" aria-hidden="true"></div>
